@@ -2,6 +2,8 @@
 .main{
 display: flex;
 flex-direction: column;
+justify-content: center;
+align-items: center;
 gap: 10px;
 min-height:100vh;
 }
@@ -51,6 +53,9 @@ align-items: center;
 }
 .img{
 width: 100px;
+}
+.slide{
+gap: 40px;
 }
 @media(max-width:992px){
 .side{

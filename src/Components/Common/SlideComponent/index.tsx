@@ -3,30 +3,38 @@ import { ProductType } from "@/src/Service/productService";
 import {Splide, SplideSlide} from "@splidejs/react-splide";
 import '@splidejs/splide/dist/css/splide.min.css'
 import { SlideCard } from "../SlideCard";
+import { ReactNode } from "react";
 
 export interface props{
 products:ProductType[]
+items?:number
+width?:number
+render?:(product:ProductType)=>ReactNode
 }
-export const SlideComponent=({products}:props)=>{
-let count= 0
-if(products.length>4){count=4}else if(products){count=products.length}
+export const SlideComponent=({products,items=4,width=300,render}:props)=>{
+const list=Array.isArray(products)?products:[]
+if(list.length===0)return null
+const count=Math.min(list.length,items)
+const over= list.length>items
+const safe=Math.max(count,1)
+
 return(
 <>
 <div className="d-flex flex-coloumn align-items-center py-2">
-<Splide options={{type:'loop',perPage:count, perMove:1, width:count*300, pagination:false,
-arrows:products.length>4?true:false,
-drag:products.length>4?true:false,
+<Splide options={{type:over?'loop':'slide',perPage:safe, perMove:1, width:safe*width, pagination:false,
+arrows:over,
+drag:over,
 breakpoints:{
-1200:{perPage:count>=2?2:1,width:count>=2?600:300,arrows:products.length>4?true:false,
-drag:products.length>4?true:false},
-600:{perPage:1,width:300,arrows:products.length>4?true:false,
-drag:products.length>4?true:false},
-300:{width:250}
+1200:{perPage:safe>=2?2:1,width:safe>=2?width*2:width,arrows:over,
+drag:over},
+600:{perPage:1,width:width,arrows:over,
+drag:over},
+300:{width:Math.min(width,250)}
 }
 }}>
-{products.map((product)=>(
+{list.map((product)=>(
 <SplideSlide key={product.id}>
-<SlideCard product={product}></SlideCard>
+{render?render(product):<SlideCard product={product}></SlideCard>}
 </SplideSlide>))}
 </Splide>
 </div>

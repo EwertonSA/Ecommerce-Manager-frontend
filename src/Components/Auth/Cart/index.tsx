@@ -6,6 +6,7 @@ import { Buttons } from "./Buttons"
 import { CartAmount } from "./CartAmount"
 import { Recommended } from "./Recommended"
 import { SlideRecommeded } from "./SlideRecommeded"
+import { ProductType } from "@/src/Service/productService"
 export const Cart=()=>{
 const {cart,handleDecrease,handleIncrease}=useCart()
 return(
@@ -25,12 +26,10 @@ return(
 </div>
 <Buttons product={product} onIncrease={handleIncrease} onDecrease={handleDecrease}/>
 </Container>
-
 </div>
 )})}
-<div>
-<SlideRecommeded products={cart}/>
-</div>
+<h1>Você também pode gostar</h1>
+<Recommended/>
 </div>
 )
 }

@@ -1,15 +1,18 @@
 @use '../../../../../styles/colors.module.scss' as colors;
-.container{
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-
-}
 .main{
 display: flex;
 flex-direction: column;
 justify-content: center;
-align-items: center;
+align-items: flex-start;
 border: 2px solid colors.$darkPink;
+border-radius: 20px;
+overflow: hidden;
+text-overflow: clip;
+padding: 10px;
+margin-left: 20px;
+}
+.img{
+width: 260px;
+height: 250px;
+border-radius: 20px;
 }

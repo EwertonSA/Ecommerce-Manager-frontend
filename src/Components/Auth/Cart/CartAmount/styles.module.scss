@@ -2,24 +2,24 @@
 .container{
 font-size: 18px;
 display: flex;
-flex-direction: row;
+flex-direction: column;
 justify-content: space-between;
 align-items: center;
 background-color: transparent;
 width: 100vh;
-
+gap: 20px;
 padding: 10px 12px;
 margin-bottom: 10px;
 }
 .address{
-
-width: 350px;
+width: 500px;
 display: flex;
 flex-direction: row;
 justify-content: space-between;
 padding: 10px 20px;
 border: 2px solid colors.$darkGray;
 border-radius: 10px;
+gap: 10px;
 &:hover{
 background-color: colors.$lightGray;
 }
@@ -43,4 +43,7 @@ justify-content: space-between;
 }
 .cep{
 margin-bottom: 20px;
+}
+@media(max-width:900px){
+
 }
