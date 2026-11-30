@@ -12,7 +12,7 @@ padding: 10px 12px;
 margin-bottom: 10px;
 }
 .address{
-width: 500px;
+width: 100vh;
 display: flex;
 flex-direction: row;
 justify-content: space-between;
@@ -31,7 +31,7 @@ background-color: colors.$darkBlue;
 display: flex;
 flex-direction: column;
 justify-content: space-between;
-width: 500px;
+width: 100vh;
 padding: 10px 20px;
 border: 2px solid colors.$darkGray;
 border-radius: 10px;
@@ -44,6 +44,78 @@ justify-content: space-between;
 .cep{
 margin-bottom: 20px;
 }
-@media(max-width:900px){
-
+@media(max-width:1200px){
+.main{
+width: 90vh;
+}
+.address{
+width: 90vh;
+}
+.cart{
+width: 90vh;
+}
+}
+@media(max-width:992px){
+.address{
+width: 700px;
+}
+.cart{
+width: 700px;
+}
+}
+@media(max-width:790px){
+.container{
+width: 600px;
+}
+.address{
+width: 600px;
+}
+.cart{
+width: 600px;
+}
+}
+@media(max-width:625px){
+.container{
+width: 500px;
+font-size: 14px;
+}
+.address{
+width: 500px;
+}
+.cart{
+width: 500px;
+}
+}
+@media(max-width:520px){
+.container{
+width: 400px;
+}
+.address{
+width: 400px;
+}
+.cart{
+width: 400px;
+}
+}
+@media(max-width:420px){
+.container{
+width: 300px;
+}
+.address{
+width: 300px;
+}
+.cart{
+width: 300px;
+}
+}
+@media(max-width:320px){
+.container{
+width: 250px;
+}
+.address{
+width: 250px;
+}
+.cart{
+width: 250px;
+}
 }

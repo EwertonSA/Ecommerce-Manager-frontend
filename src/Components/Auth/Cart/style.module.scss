@@ -6,6 +6,7 @@ justify-content: center;
 align-items: center;
 gap: 10px;
 min-height:100vh;
+    
 }
 .title{
 display: flex;
@@ -57,6 +58,11 @@ width: 100px;
 .slide{
 gap: 40px;
 }
+@media(max-width:1200px){
+.container{
+width: 90vh;
+}
+}
 @media(max-width:992px){
 .side{
 font-size: 20px;
@@ -84,4 +90,21 @@ width: 60px;
 .container{
 width: 90vh;
 }
+}
+@media(max-width:580px){
+.container{
+width: 420px;
+
+}
+}
+@media(max-width:450px){
+ .container{
+width: 320px;
+
+}   
+}
+@media(max-width:350px){
+ .container{
+width: 280px;
+}   
 }
