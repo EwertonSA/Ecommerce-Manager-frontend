@@ -1,5 +1,5 @@
 'use client'
-import { useCart } from "./useCart"
+import { useCart } from "./hooks/useCart"
 import styles from './style.module.scss'
 import { Container, Input } from "reactstrap"
 import { Buttons } from "./Buttons"
@@ -7,7 +7,11 @@ import { CartAmount } from "./CartAmount"
 import { Recommended } from "./Recommended"
 import { SlideRecommeded } from "./SlideRecommeded"
 import { ProductType } from "@/src/Service/productService"
+import { useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { GuardRoutes } from "../Guard"
 export const Cart=()=>{
+const router=useRouter()
 const {cart,handleDecrease,handleIncrease}=useCart()
 return(
 <div className={styles.main}>

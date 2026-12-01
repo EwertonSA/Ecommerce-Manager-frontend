@@ -13,7 +13,6 @@ const [toastOpen, setToastOpen]=useState(false)
 const [toastMessage, setToastMessage]=useState('')
 
 const search= useSearchParams()
-
 useEffect(()=>{
 if(sessionStorage.getItem('ecommerce')){
 router.push("/home")

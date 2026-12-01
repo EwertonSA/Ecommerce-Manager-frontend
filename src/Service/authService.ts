@@ -18,12 +18,17 @@ return err
 return res
 },
 login:async(params:LoginParams)=>{
-const res=await api.post('/auth/login', params).catch((err)=>{
-if(err.response.status===400||err.response.status===401){
-return err.response}})
-if(res.status===200){
+try {
+const res=await api.post('/auth/login', params)
+if(res.status===200||res.status===201){
 sessionStorage.setItem('ecommerce',res.data.token)
 }
 return res
+} catch (err:any) {
+if(err.response.status===400||err.response.status===401){
+return err.response}
+if(err.response.status===500)throw new Error("Erro interno do servidor")
 }
+}
+
 }

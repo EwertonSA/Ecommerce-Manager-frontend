@@ -4,7 +4,7 @@ import "../src/styles/globals.scss";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Header } from "../src/Components/Common/Header";
 import { Footer } from "../src/Components/Common/Footer";
-import { CartProvider } from "@/src/Components/Auth/Cart/useCart";
+import { CartProvider } from "@/src/Components/Auth/Cart/hooks/useCart";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

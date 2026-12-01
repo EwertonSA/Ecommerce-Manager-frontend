@@ -1,5 +1,5 @@
 import { Button } from 'reactstrap'
-import { CartType, useCart } from '../useCart'
+import { CartType, useCart } from '../hooks/useCart'
 import styles from './styles.module.scss'
 import Link from 'next/link'
 export interface CartProps{
