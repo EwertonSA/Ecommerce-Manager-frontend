@@ -80,7 +80,7 @@ const country= formData.get("country")?.toString()||''
 const isDefault=Boolean(formData.get('isDefault'))
 const params={zipCode,street,number,neighborhood,complement,city,state,country,isDefault}
 const res=await addressService.create(params)
-console.log('resposta',res.data)
+console.log('resposta',res)
 const status= res?.status
 if(status===200||status===201){
 router.push('/cart')

@@ -34,7 +34,8 @@ const formData=new FormData(ev.currentTarget)
 const email=formData.get('email')?.toString()||''
 const password=formData.get('password')?.toString()||''
 const params={email,password}
-const {status}=await authService.login(params)
+const res=await authService.customerLogin(params)
+const status=res.status
 if(status===200){router.push('/home')}else{
 setToastColor('bg-danger')
 setToastMessage("Email ou senha incorretos!")
@@ -50,11 +51,11 @@ return(
 <Form className={styles.form} onSubmit={handleLogin}>
 <p className={styles.subTitle}><strong>Bem vindo(a) ao E-Commerce</strong></p>
 <FormGroup>
-<Label for='email' className={styles.label}/>
+<Label for='email' className={styles.label}>EMAIL</Label>
 <Input id='email' name='email' type='email' placeholder='Qual seu e-mail?' required className={styles.input}/>
 </FormGroup>
 <FormGroup>
-<Label for='password' className={styles.label}/>
+<Label for='password' className={styles.label}>SENHA</Label>
 <Input id='password' name='password' type='password' placeholder='Qual sua senha?' required className={styles.input}/>
 </FormGroup>
 <Button outline className={styles.btn} type='submit'>Entrar</Button>
