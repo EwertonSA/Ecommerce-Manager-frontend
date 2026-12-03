@@ -1,12 +1,14 @@
 'use client'
-import { AddressAttributes, addressService } from "@/src/Service/addressService"
+import { AddressAttributes, addressService, createAddressAttributes } from "@/src/Service/addressService"
 import { useRouter } from "next/navigation"
 import React, { FormEvent, useEffect, useState } from "react"
 import { Button, Container, Form, FormGroup, Input, Label } from "reactstrap"
-
-export const AddressForm=()=>{
-const [address,setAddress]=useState<AddressAttributes>({
-customerId:'',
+interface FormProps{
+initialAddress?:AddressAttributes|null
+onSuccess?:()=>void
+}
+export const AddressForm=({initialAddress,onSuccess}:FormProps)=>{
+const [address,setAddress]=useState<createAddressAttributes>({
 zipCode:'',
 street:'',
 neighborhood:'',
@@ -17,6 +19,33 @@ country:"",
 complement:'',
 isDefault:false
 })
+useEffect(() => {
+if (initialAddress) {
+setAddress({
+zipCode: initialAddress.zipCode ?? '',
+street: initialAddress.street ?? '',
+neighborhood: initialAddress.neighborhood ?? '',
+number: String(initialAddress.number ?? ''),
+city: initialAddress.city ?? '',
+state: initialAddress.state ?? '',
+country: initialAddress.country ?? '',
+complement: initialAddress.complement ?? '',
+isDefault: Boolean(initialAddress.isDefault),
+})
+} else {
+setAddress({
+zipCode: '',
+street: '',
+neighborhood: '',
+number: '',
+city: '',
+state: '',
+country: '',
+complement: '',
+isDefault: false,
+})
+}
+}, [initialAddress])
 const [loading,setLoading]=useState(false)
 const [error,setError]=useState<string|null>(null)
 const [toastColor, setToastColor]=useState('')
@@ -36,8 +65,8 @@ if(clean.length!==8)return
 setLoading(true)
 setError(null)
 try {
-const res=await fetch(`https://viacep.com.br/ws/${clean}/json/`)
-const data=await res.json()
+const response=await fetch(`https://viacep.com.br/ws/${clean}/json/`)
+const data=await response.json()
 if(!data||data.erro){
 setError("CEP not found")
 setToastColor('bg-danger')
@@ -79,8 +108,8 @@ const state= formData.get('state')?.toString()||''
 const country= formData.get("country")?.toString()||''
 const isDefault=Boolean(formData.get('isDefault'))
 const params={zipCode,street,number,neighborhood,complement,city,state,country,isDefault}
-const res=await addressService.create(params)
-console.log('resposta',res)
+const res=initialAddress?.id?await addressService.update(initialAddress.id,params):
+await addressService.create(params)
 const status= res?.status
 if(status===200||status===201){
 router.push('/cart')

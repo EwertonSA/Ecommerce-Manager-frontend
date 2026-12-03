@@ -1,0 +1,46 @@
+@use '../../../../styles/colors.module.scss' as colors;
+.main{
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+gap: 20px;
+flex-wrap: wrap;
+margin: 10px 50px;
+padding: 40px 20px;
+border: 2px solid colors.$lightGray;
+border-radius: 10px;
+background-color: #424242;
+&:hover{
+background-color: #666666;
+}
+}
+.container{
+display: flex;
+flex-direction:column;
+justify-content: center;
+align-items: flex-start;
+border: 2px solid colors.$darkPink;
+border-radius: 10px;
+padding: 10px 20px;
+cursor: pointer;
+&:hover{
+border:2px solid colors.$lightPink;
+}
+}
+.street{
+    font-weight: bold;
+}
+.btn{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+gap: 10px;
+margin-top: 10px;
+}
+.btnEdit{
+background-color: colors.$darkBlue;
+}
+.btnDel{
+background-color: #f13;
+}

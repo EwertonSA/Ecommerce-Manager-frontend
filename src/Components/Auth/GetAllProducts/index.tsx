@@ -6,7 +6,6 @@ import { Button, Container } from 'reactstrap'
 import { FaWarehouse} from 'react-icons/fa'
 import Link from 'next/link'
 import { AddCartButton } from '../../Common/AddToCart'
-import { CartType } from '../Cart/hooks/useCart'
 export const GetAllProducts=()=>{
 const {data:response, error}=useSWR('/products', productService.getProducts)
 if(error) return error
