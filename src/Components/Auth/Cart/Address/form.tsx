@@ -3,11 +3,12 @@ import { AddressAttributes, addressService, createAddressAttributes } from "@/sr
 import { useRouter } from "next/navigation"
 import React, { FormEvent, useEffect, useState } from "react"
 import { Button, Container, Form, FormGroup, Input, Label } from "reactstrap"
-interface FormProps{
+export interface AddressFormProps{
 initialAddress?:AddressAttributes|null
+onEdit:(address:AddressAttributes)=>void
 onSuccess?:()=>void
 }
-export const AddressForm=({initialAddress,onSuccess}:FormProps)=>{
+export const AddressForm=({initialAddress,onSuccess}:AddressFormProps)=>{
 const [address,setAddress]=useState<createAddressAttributes>({
 zipCode:'',
 street:'',
@@ -112,7 +113,11 @@ const res=initialAddress?.id?await addressService.update(initialAddress.id,param
 await addressService.create(params)
 const status= res?.status
 if(status===200||status===201){
+if(onSuccess){
+onSuccess()
+}else{
 router.push('/cart')
+}
 }else{
 setToastColor('bg-danger')
 setToastMessage('Não foi possível salvar o endereço')
